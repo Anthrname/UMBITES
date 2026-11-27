@@ -123,102 +123,502 @@ img {
   opacity: 0.8;
 }
 
-/* Navigation Header */
+/* Navigation Header - Polished, Clean, and Fun */
 .site-header {
   position: sticky;
   top: 0;
   z-index: 100;
-  background: rgba(255, 249, 240, 0.95);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border-bottom: 2px solid rgba(234, 222, 206, 0.7);
+  background: rgba(255, 249, 240, 0.96);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 2px solid rgba(234, 222, 206, 0.8);
   transition: var(--transition);
 }
 
 .site-header.scrolled {
   background: rgba(255, 255, 255, 0.98);
-  box-shadow: var(--shadow-sm);
+  box-shadow: 0 4px 20px rgba(50, 22, 111, 0.08);
+  border-bottom-color: rgba(234, 222, 206, 0.5);
 }
 
 .navbar {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 0.8rem 0;
+  padding: 0.65rem 0;
+  gap: 1.5rem;
 }
 
+/* Brand Logo & Meta */
 .brand-logo-wrap {
   display: flex;
   align-items: center;
-  gap: 0.75rem;
+  gap: 0.85rem;
+  text-decoration: none;
+  flex-shrink: 0;
+}
+
+.brand-logo-pill {
+  width: 52px;
+  height: 44px;
+  background: var(--color-primary);
+  border-radius: var(--radius-sm);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 3px;
+  box-shadow: 0 4px 12px rgba(50, 22, 111, 0.2);
+  transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.brand-logo-wrap:hover .brand-logo-pill {
+  transform: rotate(-6deg) scale(1.08);
 }
 
 .brand-logo-img {
-  height: 46px;
-  width: auto;
-  border-radius: var(--radius-sm);
-  object-fit: contain;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 6px;
 }
 
-.brand-text-fallback {
+.brand-text-box {
   display: flex;
   flex-direction: column;
 }
 
 .brand-name {
   font-family: var(--font-heading);
-  font-size: 1.6rem;
-  font-weight: 700;
+  font-size: 1.65rem;
+  font-weight: 800;
   color: var(--color-primary);
   line-height: 1;
+  letter-spacing: -0.5px;
 }
 
-.brand-tagline-small {
-  font-size: 0.72rem;
-  color: var(--color-secondary-hover);
-  font-weight: 600;
-  letter-spacing: 0.2px;
+.brand-sub-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  font-size: 0.68rem;
+  color: var(--color-primary-dark);
+  background: var(--color-secondary);
+  padding: 0.1rem 0.5rem;
+  border-radius: var(--radius-full);
+  font-weight: 800;
+  letter-spacing: 0.5px;
+  margin-top: 0.2rem;
+  width: fit-content;
 }
 
+/* Clean Capsule Nav Links */
 .nav-links {
   display: flex;
   align-items: center;
-  gap: 2rem;
+  gap: 0.3rem;
   list-style: none;
+  background: rgba(255, 255, 255, 0.85);
+  padding: 0.35rem 0.6rem;
+  border-radius: var(--radius-full);
+  border: 1.5px solid var(--color-border);
+  box-shadow: 0 2px 8px rgba(50, 22, 111, 0.04);
 }
 
 .nav-link {
-  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-weight: 700;
   color: var(--color-text-main);
-  font-size: 0.95rem;
-  position: relative;
-  transition: color 0.2s;
+  font-size: 0.88rem;
+  padding: 0.4rem 0.85rem;
+  border-radius: var(--radius-full);
+  transition: all 0.25s cubic-bezier(0.25, 0.8, 0.25, 1);
+  text-decoration: none;
 }
 
-.nav-link:hover, .nav-link.active {
-  color: var(--color-primary);
+.nav-link .nav-emoji {
+  font-size: 1rem;
+  transition: transform 0.3s ease;
+  display: inline-block;
 }
 
-.nav-link::after {
-  content: '';
-  position: absolute;
-  bottom: -4px;
-  left: 0;
-  width: 0;
-  height: 2px;
-  background: var(--color-secondary);
-  transition: width 0.3s ease;
-  border-radius: 2px;
+.nav-link:hover {
+  background: var(--color-primary);
+  color: #FFF;
+  transform: translateY(-2px);
 }
 
-.nav-link:hover::after, .nav-link.active::after {
-  width: 100%;
+.nav-link:hover .nav-emoji {
+  transform: scale(1.3) rotate(12deg);
 }
 
+.nav-link.active {
+  background: var(--color-primary);
+  color: #FFF;
+}
+
+/* Nav Actions Group */
 .nav-actions {
   display: flex;
   align-items: center;
-  gap: 0.8rem;
+  gap: 0.75rem;
+  flex-shrink: 0;
+}
+
+/* Compact Social Icon Button */
+.nav-icon-btn {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.15rem;
+  color: #FFF;
+  transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+  text-decoration: none;
+}
+
+.nav-icon-btn.ig-btn {
+  background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
+  box-shadow: 0 3px 10px rgba(225, 48, 108, 0.25);
+}
+
+.nav-icon-btn.ig-btn:hover {
+  transform: scale(1.12) rotate(8deg);
+  box-shadow: 0 6px 16px rgba(225, 48, 108, 0.4);
+}
+
+/* Pill Cart Button with Counter */
+.nav-cart-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  background: #FFF;
+  border: 1.5px solid var(--color-border);
+  padding: 0.45rem 0.9rem;
+  border-radius: var(--radius-full);
+  color: var(--color-primary);
+  font-weight: 700;
+  font-size: 0.88rem;
+  box-shadow: 0 2px 8px rgba(50, 22, 111, 0.05);
+  transition: all 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+  text-decoration: none;
+}
+
+.nav-cart-btn:hover {
+  border-color: var(--color-primary);
+  background: var(--color-primary-soft);
+  transform: translateY(-2px);
+}
+
+.nav-cart-btn i {
+  font-size: 1rem;
+  color: var(--color-secondary-hover);
+  transition: transform 0.3s ease;
+}
+
+.nav-cart-btn:hover i {
+  transform: scale(1.2) rotate(-8deg);
+}
+
+.cart-pill-badge {
+  background: var(--color-secondary);
+  color: var(--color-primary-dark);
+  font-size: 0.72rem;
+  font-weight: 800;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 5px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+}
+
+.nav-wa-btn {
+  padding: 0.5rem 1rem;
+  font-size: 0.88rem;
+}
+
+/* ==========================================================================
+   DYNAMIC & FUN FOOD ANIMATIONS & COMPONENTS
+   ========================================================================== */
+
+/* 1. Continuous Food Running Marquee */
+.food-marquee-banner {
+  background: #230F4F;
+  color: #FFF;
+  overflow: hidden;
+  white-space: nowrap;
+  padding: 0.6rem 0;
+  border-top: 1px solid rgba(245, 166, 35, 0.3);
+  border-bottom: 2px solid var(--color-secondary);
+  position: relative;
+  box-shadow: 0 4px 15px rgba(35, 15, 79, 0.2);
+}
+
+.marquee-track {
+  display: inline-flex;
+  align-items: center;
+  gap: 1.5rem;
+  animation: marquee-roll 28s linear infinite;
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 0.88rem;
+  letter-spacing: 0.5px;
+}
+
+.food-marquee-banner:hover .marquee-track {
+  animation-play-state: paused;
+}
+
+.marquee-track span {
+  display: inline-flex;
+  align-items: center;
+}
+
+.marquee-track .sep {
+  color: var(--color-secondary);
+  font-size: 1.1rem;
+}
+
+@keyframes marquee-roll {
+  0% { transform: translateX(0%); }
+  100% { transform: translateX(-50%); }
+}
+
+/* 2. Floating Food Stickers & Cartoon Doodles */
+.snack-doodle {
+  position: absolute;
+  font-size: 2.2rem;
+  pointer-events: none;
+  z-index: 10;
+  user-select: none;
+  filter: drop-shadow(0 6px 12px rgba(0,0,0,0.15));
+  animation: float-snack 4s ease-in-out infinite alternate;
+}
+
+.doodle-1 { top: 12%; left: 3%; animation-delay: 0s; font-size: 2.6rem; }
+.doodle-2 { bottom: 15%; left: 8%; animation-delay: -1.5s; font-size: 2.2rem; }
+.doodle-3 { top: 20%; right: 4%; animation-delay: -3s; font-size: 2.4rem; }
+.doodle-4 { bottom: 25%; right: 7%; animation-delay: -2s; font-size: 2rem; }
+
+@keyframes float-snack {
+  0% { transform: translateY(0px) rotate(0deg) scale(1); }
+  50% { transform: translateY(-15px) rotate(8deg) scale(1.08); }
+  100% { transform: translateY(5px) rotate(-6deg) scale(0.96); }
+}
+
+/* Fun Tilting Badges */
+.fun-sticker {
+  position: absolute;
+  background: var(--color-secondary);
+  color: var(--color-primary-dark);
+  font-family: var(--font-heading);
+  font-weight: 800;
+  font-size: 0.85rem;
+  padding: 0.4rem 0.9rem;
+  border-radius: var(--radius-full);
+  box-shadow: 0 6px 18px rgba(245, 166, 35, 0.4);
+  border: 2px solid #FFF;
+  z-index: 12;
+  animation: sticker-wiggle 3s ease-in-out infinite;
+}
+
+.badge-crunch {
+  top: 15px;
+  left: -20px;
+  transform: rotate(-12deg);
+}
+
+.badge-natural {
+  bottom: 25px;
+  right: -15px;
+  background: #32166F;
+  color: #FFF;
+  transform: rotate(8deg);
+  border-color: var(--color-secondary);
+}
+
+@keyframes sticker-wiggle {
+  0%, 100% { transform: rotate(-8deg) scale(1); }
+  50% { transform: rotate(-2deg) scale(1.06); }
+}
+
+/* 3. Interactive "Mood Flavor Matcher" */
+.mood-picker-box {
+  background: linear-gradient(135deg, #FFF9F0 0%, #FFFFFF 100%);
+  border: 2.5px dashed var(--color-secondary);
+  border-radius: var(--radius-lg);
+  padding: 2.2rem 2rem;
+  margin-bottom: 3.5rem;
+  box-shadow: 0 8px 30px rgba(245, 166, 35, 0.12);
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.mood-badge {
+  display: inline-block;
+  background: var(--color-primary);
+  color: var(--color-secondary);
+  font-family: var(--font-heading);
+  font-size: 0.78rem;
+  font-weight: 800;
+  padding: 0.25rem 0.85rem;
+  border-radius: var(--radius-full);
+  margin-bottom: 0.6rem;
+  letter-spacing: 0.5px;
+}
+
+.mood-picker-title h3 {
+  font-size: 1.85rem;
+  color: var(--color-primary);
+  margin-bottom: 0.4rem;
+}
+
+.mood-picker-title p {
+  color: var(--color-text-muted);
+  font-size: 0.95rem;
+  margin-bottom: 1.6rem;
+}
+
+.mood-buttons-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1rem;
+}
+
+.mood-btn {
+  background: #FFF;
+  border: 2px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: 1.1rem 0.9rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.6rem;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+  box-shadow: var(--shadow-sm);
+  text-align: center;
+}
+
+.mood-btn:hover {
+  transform: translateY(-6px) scale(1.03);
+  border-color: var(--color-primary);
+  box-shadow: 0 10px 25px rgba(50, 22, 111, 0.15);
+}
+
+.mood-btn.active {
+  background: var(--color-primary-soft);
+  border-color: var(--color-primary);
+  box-shadow: 0 8px 24px rgba(50, 22, 111, 0.18);
+  transform: translateY(-4px) scale(1.02);
+}
+
+.mood-btn .mood-icon {
+  font-size: 2.2rem;
+  transition: transform 0.3s ease;
+}
+
+.mood-btn:hover .mood-icon {
+  transform: scale(1.25) rotate(10deg);
+}
+
+.mood-btn .mood-text {
+  display: flex;
+  flex-direction: column;
+}
+
+.mood-btn .mood-text strong {
+  font-family: var(--font-heading);
+  font-size: 0.95rem;
+  color: var(--color-primary);
+  line-height: 1.2;
+}
+
+.mood-btn .mood-text span {
+  font-size: 0.76rem;
+  color: var(--color-text-muted);
+  margin-top: 0.2rem;
+}
+
+.mood-btn.mood-all {
+  border-color: var(--color-secondary);
+  background: linear-gradient(180deg, #FFFFFF 0%, #FFFDF5 100%);
+}
+
+.mood-feedback {
+  margin-top: 1.4rem;
+  background: #FFF;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.6rem 1.4rem;
+  border-radius: var(--radius-full);
+  border: 1.5px solid var(--color-secondary);
+  font-weight: 700;
+  font-size: 0.92rem;
+  color: var(--color-primary);
+  box-shadow: 0 3px 12px rgba(245, 166, 35, 0.2);
+  transition: all 0.3s ease;
+}
+
+.mood-feedback i {
+  color: var(--color-secondary-hover);
+}
+
+/* Card Target Highlight & Jelly Wobble */
+.card-wobble-target {
+  animation: food-card-bounce 0.8s cubic-bezier(0.34, 1.56, 0.64, 1) !important;
+  border-color: var(--color-secondary) !important;
+  box-shadow: 0 0 0 5px rgba(245, 166, 35, 0.35), var(--shadow-lg) !important;
+}
+
+@keyframes food-card-bounce {
+  0% { transform: scale(1); }
+  25% { transform: scale(1.06) rotate(-2deg); }
+  50% { transform: scale(0.96) rotate(2deg); }
+  75% { transform: scale(1.03) rotate(-1deg); }
+  100% { transform: scale(1) rotate(0deg); }
+}
+
+/* 4. Particle Crumb Burst (Confetti Effect) */
+.crumb-particle {
+  position: fixed;
+  pointer-events: none;
+  z-index: 9999;
+  font-size: 1.4rem;
+  user-select: none;
+  animation: crumb-fly 0.9s cubic-bezier(0.25, 1, 0.5, 1) forwards;
+}
+
+@keyframes crumb-fly {
+  0% {
+    opacity: 1;
+    transform: translate(0, 0) scale(1) rotate(0deg);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(var(--tx), var(--ty)) scale(0.4) rotate(var(--rot));
+  }
+}
+
+/* Jelly Bounce on Cart Badge */
+.jelly-bounce {
+  animation: badge-jelly 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@keyframes badge-jelly {
+  0% { transform: scale(1); }
+  30% { transform: scale(1.5, 0.7); }
+  50% { transform: scale(0.8, 1.4); }
+  70% { transform: scale(1.2, 0.9); }
+  100% { transform: scale(1); }
 }
 
 /* Button Component System */
@@ -1569,6 +1969,20 @@ img {
 }
 
 /* Responsive Breakpoints */
+@media (max-width: 1100px) {
+  .nav-links {
+    gap: 0.15rem;
+    padding: 0.25rem 0.4rem;
+  }
+  .nav-link {
+    padding: 0.35rem 0.65rem;
+    font-size: 0.82rem;
+  }
+  .mood-buttons-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
 @media (max-width: 992px) {
   .hero-grid {
     grid-template-columns: 1fr;
@@ -1611,30 +2025,59 @@ img {
   }
 }
 
-@media (max-width: 768px) {
+@media (max-width: 860px) {
   .nav-links {
     display: none;
     position: absolute;
-    top: 100%;
-    left: 0;
-    right: 0;
+    top: calc(100% + 8px);
+    left: 1rem;
+    right: 1rem;
     background: #FFF;
     flex-direction: column;
-    padding: 1.5rem;
-    box-shadow: var(--shadow-md);
-    border-bottom: 2px solid var(--color-border);
+    padding: 1.2rem;
+    border-radius: var(--radius-md);
+    box-shadow: 0 12px 35px rgba(50, 22, 111, 0.18);
+    border: 2px solid var(--color-border);
+    gap: 0.4rem;
   }
   .nav-links.active {
     display: flex;
+    animation: drawer-drop 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+  .nav-link {
+    width: 100%;
+    padding: 0.6rem 1rem;
+    font-size: 0.92rem;
   }
   .mobile-menu-btn {
-    display: block;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    border-radius: var(--radius-sm);
+    background: var(--color-primary-soft);
+    border: 1.5px solid var(--color-border);
+    color: var(--color-primary);
+    cursor: pointer;
+    font-size: 1.15rem;
+  }
+}
+
+@keyframes drawer-drop {
+  0% { opacity: 0; transform: translateY(-10px) scale(0.98); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@media (max-width: 600px) {
+  .mood-buttons-grid {
+    grid-template-columns: 1fr;
   }
   .hero-title {
-    font-size: 2.5rem;
+    font-size: 2.3rem;
   }
   .section-title {
-    font-size: 2rem;
+    font-size: 1.85rem;
   }
   .why-pills-row {
     grid-template-columns: 1fr;
@@ -1644,6 +2087,18 @@ img {
   }
   .floating-badge {
     display: none;
+  }
+  .nav-cart-btn .cart-pill-text {
+    display: none;
+  }
+  .nav-wa-btn span {
+    display: none;
+  }
+  .nav-wa-btn {
+    padding: 0.5rem 0.7rem;
+    border-radius: 50%;
+    width: 38px;
+    height: 38px;
   }
   .fab-container {
     bottom: 1rem;

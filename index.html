@@ -42,41 +42,72 @@
   <header class="site-header">
     <div class="container">
       <nav class="navbar" aria-label="Navigasi Utama">
+        <!-- Brand Logo -->
         <a href="#" class="brand-logo-wrap" title="Beranda UMBITES">
-          <img src="images/crop-logo.jpg" alt="Logo UMBITE" class="brand-logo-img">
-          <div class="brand-text-fallback">
+          <div class="brand-logo-pill">
+            <img src="images/crop-logo.jpg" alt="Logo UMBITE" class="brand-logo-img">
+          </div>
+          <div class="brand-text-box">
             <span class="brand-name">UMBITES</span>
-            <span class="brand-tagline-small">A Carbo Bite, Powered by Local Roots</span>
+            <span class="brand-sub-badge"><i class="fa-solid fa-cookie-bite"></i> SNACK BAR</span>
           </div>
         </a>
 
+        <!-- Center Nav Links with Food Emojis -->
         <ul class="nav-links" id="nav-links">
-          <li><a href="#about-section" class="nav-link">Tentang Kami</a></li>
-          <li><a href="#variants-section" class="nav-link">Varian Rasa</a></li>
-          <li><a href="#event-booth" class="nav-link">Event Booth</a></li>
-          <li><a href="#order-section" class="nav-link">Pesan Sekarang</a></li>
-          <li><a href="#gallery-section" class="nav-link">Galeri</a></li>
-          <li><a href="#faq-section" class="nav-link">FAQ</a></li>
+          <li><a href="#about-section" class="nav-link"><span class="nav-emoji">🍠</span> Tentang</a></li>
+          <li><a href="#variants-section" class="nav-link"><span class="nav-emoji">😋</span> Varian Rasa</a></li>
+          <li><a href="#event-booth" class="nav-link"><span class="nav-emoji">🎪</span> Booth Event</a></li>
+          <li><a href="#order-section" class="nav-link"><span class="nav-emoji">⚡</span> Pesan</a></li>
+          <li><a href="#gallery-section" class="nav-link"><span class="nav-emoji">📸</span> Galeri</a></li>
+          <li><a href="#faq-section" class="nav-link"><span class="nav-emoji">💡</span> FAQ</a></li>
         </ul>
 
+        <!-- Right Actions -->
         <div class="nav-actions">
-          <a href="#order-section" class="cart-icon-btn" title="Lihat Keranjang Pesanan">
-            <i class="fa-solid fa-bag-shopping"></i>
-            <span class="cart-counter" id="cart-count-badge">3</span>
+          <a href="https://instagram.com/umbite.bar" target="_blank" rel="noopener noreferrer" class="nav-icon-btn ig-btn" title="Kunjungi Instagram @umbite.bar">
+            <i class="fa-brands fa-instagram"></i>
           </a>
-          <a href="https://wa.me/6281398085183" target="_blank" rel="noopener noreferrer" class="btn btn-wa btn-sm">
-            <i class="fa-brands fa-whatsapp"></i> <span>WhatsApp</span>
+          
+          <a href="#order-section" class="nav-cart-btn" title="Lihat Keranjang Pesanan">
+            <i class="fa-solid fa-basket-shopping"></i>
+            <span class="cart-pill-text">Keranjang</span>
+            <span class="cart-pill-badge" id="cart-count-badge">3</span>
           </a>
-          <a href="https://instagram.com/umbite.bar" target="_blank" rel="noopener noreferrer" class="btn btn-ig btn-sm">
-            <i class="fa-brands fa-instagram"></i> <span>@umbite.bar</span>
+
+          <a href="https://wa.me/6281398085183" target="_blank" rel="noopener noreferrer" class="btn btn-wa btn-sm nav-wa-btn">
+            <i class="fa-brands fa-whatsapp"></i> <span>Pesan WA</span>
           </a>
+
           <button class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Buka Menu">
-            <i class="fa-solid fa-bars"></i>
+            <i class="fa-solid fa-bars-staggered"></i>
           </button>
         </div>
       </nav>
     </div>
   </header>
+
+  <!-- Dynamic Continuous Food Marquee Ticker -->
+  <div class="food-marquee-banner" aria-hidden="true">
+    <div class="marquee-track">
+      <span>🍠 100% UBI UNGU PILIHAN</span> <span class="sep">✦</span>
+      <span>🍯 UBI CILEMBU CARAMELIZED HONEY</span> <span class="sep">✦</span>
+      <span>🥔 KENTANG SAVORY CRUNCH</span> <span class="sep">✦</span>
+      <span>🥜 CASHEW & ROASTED SEEDS</span> <span class="sep">✦</span>
+      <span>⚡ A CARBO BITE FOR YOUR ACTIVE DAY</span> <span class="sep">✦</span>
+      <span>🎪 BOOTH FESTIVAL CITYLINK BANDUNG TENANT 20</span> <span class="sep">✦</span>
+      <span>🏷️ HARGA 1 PCS RP 7.500 • TRIPLE PACK RP 20.000</span> <span class="sep">✦</span>
+      <span>🌾 SUPPORT PETANI LOKAL NUSANTARA</span> <span class="sep">✦</span>
+      <span>🍠 100% UBI UNGU PILIHAN</span> <span class="sep">✦</span>
+      <span>🍯 UBI CILEMBU CARAMELIZED HONEY</span> <span class="sep">✦</span>
+      <span>🥔 KENTANG SAVORY CRUNCH</span> <span class="sep">✦</span>
+      <span>🥜 CASHEW & ROASTED SEEDS</span> <span class="sep">✦</span>
+      <span>⚡ A CARBO BITE FOR YOUR ACTIVE DAY</span> <span class="sep">✦</span>
+      <span>🎪 BOOTH FESTIVAL CITYLINK BANDUNG TENANT 20</span> <span class="sep">✦</span>
+      <span>🏷️ HARGA 1 PCS RP 7.500 • TRIPLE PACK RP 20.000</span> <span class="sep">✦</span>
+      <span>🌾 SUPPORT PETANI LOKAL NUSANTARA</span> <span class="sep">✦</span>
+    </div>
+  </div>
 
   <!-- Hero Section -->
   <section class="hero-section">
@@ -126,7 +157,15 @@
         </div>
 
         <div class="hero-media-wrap">
+          <!-- Floating Cartoon Snack Doodles -->
+          <div class="snack-doodle doodle-1" aria-hidden="true">🍠</div>
+          <div class="snack-doodle doodle-2" aria-hidden="true">🍯</div>
+          <div class="snack-doodle doodle-3" aria-hidden="true">🥜</div>
+          <div class="snack-doodle doodle-4" aria-hidden="true">✨</div>
+
           <div class="hero-card-featured">
+            <span class="fun-sticker badge-crunch">CRUNCHY! 😋</span>
+            <span class="fun-sticker badge-natural">100% UMBI 🌱</span>
             <img src="images/hero-modern-bites.jpg" alt="Poster UMBITE Local Roots Modern Bites" class="hero-img-main">
             
             <!-- Floating Highlights -->
@@ -228,10 +267,40 @@
         </p>
       </div>
 
+      <!-- Fun Food Mood Picker -->
+      <div class="mood-picker-box">
+        <div class="mood-picker-title">
+          <span class="mood-badge">🎮 FUN TASTE PICKER</span>
+          <h3>Lagi Pengen Sensasi Rasa yang Mana Hari Ini?</h3>
+          <p>Pilih mood rasamu di bawah dan temukan varian snack bar UMBITE yang paling pas buatmu!</p>
+        </div>
+        <div class="mood-buttons-grid">
+          <button type="button" class="mood-btn" onclick="highlightVariant('ubi-ungu', '💜 Manis lembut ubi ungu kaya antioksidan & topping kacang mete renyah!')">
+            <span class="mood-icon">💜</span>
+            <span class="mood-text"><strong>Manis Lembut</strong><span>Ubi Ungu & Mete</span></span>
+          </button>
+          <button type="button" class="mood-btn" onclick="highlightVariant('ubi-cilembu', '🍯 Legit karamel madu alami khas Cilembu oven yang comforting!')">
+            <span class="mood-icon">🍯</span>
+            <span class="mood-text"><strong>Legit Karamel</strong><span>Ubi Cilembu Oven</span></span>
+          </button>
+          <button type="button" class="mood-btn" onclick="highlightVariant('kentang', '🥔 Gurih mantap bertenaga dengan taburan biji wijen & bunga matahari!')">
+            <span class="mood-icon">🥔</span>
+            <span class="mood-text"><strong>Gurih Mantap</strong><span>Kentang & Biji Pilihan</span></span>
+          </button>
+          <button type="button" class="mood-btn mood-all" onclick="highlightVariant('triple-pack', '🎉 Paket Komplit Triple Bite hemat Rp 2.500 langsung dapat 3 rasa!')">
+            <span class="mood-icon">🎉</span>
+            <span class="mood-text"><strong>Cobain Semua!</strong><span>Triple Bite Pack (Rp 20k)</span></span>
+          </button>
+        </div>
+        <div id="mood-feedback-toast" class="mood-feedback">
+          <i class="fa-solid fa-cookie-bite"></i> <span id="mood-feedback-text">Klik salah satu tombol mood di atas untuk merekomendasikan varian rasa!</span>
+        </div>
+      </div>
+
       <!-- Variants Grid -->
       <div class="variants-grid">
         <!-- Variant 1: Ubi Ungu -->
-        <article class="variant-card featured-card">
+        <article class="variant-card featured-card" id="card-ubi-ungu">
           <span class="variant-badge-flag"><i class="fa-solid fa-crown"></i> FAVORIT</span>
           <div class="variant-img-circle">
             <img src="images/crop-variant-ungu.jpg" alt="Varian UMBITE Ubi Ungu">
@@ -251,13 +320,13 @@
             <span class="price-val">7.500</span>
             <span class="price-unit">/ pcs</span>
           </div>
-          <button class="btn btn-primary" onclick="quickOrderProduct('ubi-ungu')">
-            <i class="fa-solid fa-plus"></i> Tambah ke Pesanan
+          <button class="btn btn-primary" onclick="quickOrderProduct('ubi-ungu', event)">
+            <i class="fa-solid fa-cookie-bite"></i> Tambah ke Pesanan
           </button>
         </article>
 
         <!-- Variant 2: Ubi Cilembu -->
-        <article class="variant-card">
+        <article class="variant-card" id="card-ubi-cilembu">
           <span class="variant-badge-flag"><i class="fa-solid fa-fire-flame-curved"></i> CARAMELIZED</span>
           <div class="variant-img-circle">
             <img src="images/crop-variant-cilembu.jpg" alt="Varian UMBITE Ubi Cilembu">
@@ -277,13 +346,13 @@
             <span class="price-val">7.500</span>
             <span class="price-unit">/ pcs</span>
           </div>
-          <button class="btn btn-primary" onclick="quickOrderProduct('ubi-cilembu')">
-            <i class="fa-solid fa-plus"></i> Tambah ke Pesanan
+          <button class="btn btn-primary" onclick="quickOrderProduct('ubi-cilembu', event)">
+            <i class="fa-solid fa-cookie-bite"></i> Tambah ke Pesanan
           </button>
         </article>
 
         <!-- Variant 3: Kentang -->
-        <article class="variant-card">
+        <article class="variant-card" id="card-kentang">
           <span class="variant-badge-flag"><i class="fa-solid fa-bolt"></i> SAVORY POWER</span>
           <div class="variant-img-circle">
             <img src="images/crop-variant-kentang.jpg" alt="Varian UMBITE Kentang">
@@ -303,14 +372,14 @@
             <span class="price-val">7.500</span>
             <span class="price-unit">/ pcs</span>
           </div>
-          <button class="btn btn-primary" onclick="quickOrderProduct('kentang')">
-            <i class="fa-solid fa-plus"></i> Tambah ke Pesanan
+          <button class="btn btn-primary" onclick="quickOrderProduct('kentang', event)">
+            <i class="fa-solid fa-cookie-bite"></i> Tambah ke Pesanan
           </button>
         </article>
       </div>
 
       <!-- Bundle Showcase Banner -->
-      <div class="bundle-banner">
+      <div class="bundle-banner" id="card-triple-pack">
         <div class="bundle-info">
           <span class="section-tag">PAKET SPESIAL HEMAT</span>
           <h4>Triple Bite Pack & Energy Box</h4>

@@ -68,29 +68,68 @@ function formatRupiah(number) {
   }).format(number);
 }
 
-// Update Cart Count Badge
+// Particle Crumb Burst Effect for Fun Food Interaction
+function createCrunchParticles(e) {
+  if (!e) return;
+  const x = e.clientX || (e.touches && e.touches[0] ? e.touches[0].clientX : window.innerWidth / 2);
+  const y = e.clientY || (e.touches && e.touches[0] ? e.touches[0].clientY : window.innerHeight / 2);
+  
+  const crumbs = ['🍠', '🍯', '🥔', '🥜', '✨', '⭐', '😋'];
+  const count = 10;
+  
+  for (let i = 0; i < count; i++) {
+    const p = document.createElement('span');
+    p.className = 'crumb-particle';
+    p.textContent = crumbs[Math.floor(Math.random() * crumbs.length)];
+    p.style.left = `${x}px`;
+    p.style.top = `${y}px`;
+    
+    const angle = (Math.random() * 360) * (Math.PI / 180);
+    const distance = 40 + Math.random() * 90;
+    const tx = Math.cos(angle) * distance;
+    const ty = Math.sin(angle) * distance;
+    const rot = -40 + Math.random() * 80;
+    
+    p.style.setProperty('--tx', `${tx}px`);
+    p.style.setProperty('--ty', `${ty}px`);
+    p.style.setProperty('--rot', `${rot}deg`);
+    
+    document.body.appendChild(p);
+    setTimeout(() => {
+      if (p.parentNode) p.parentNode.removeChild(p);
+    }, 950);
+  }
+}
+
+// Update Cart Count Badge with Jelly Bounce
 function updateCartCountBadge() {
   const totalItems = Object.values(cart).reduce((sum, qty) => sum + qty, 0);
   const badge = document.getElementById('cart-count-badge');
   if (badge) {
     badge.textContent = totalItems;
+    badge.classList.remove('jelly-bounce');
+    void badge.offsetWidth; // trigger reflow
+    badge.classList.add('jelly-bounce');
   }
 }
 
 // Update Item Quantity
-function changeQty(productId, delta) {
+function changeQty(productId, delta, event) {
   if (cart[productId] !== undefined) {
     const newQty = cart[productId] + delta;
     if (newQty >= 0) {
       cart[productId] = newQty;
       renderOrderSection();
       updateCartCountBadge();
+      if (delta > 0 && event) {
+        createCrunchParticles(event);
+      }
     }
   }
 }
 
 // Quick Add from Product Cards
-function quickOrderProduct(productId) {
+function quickOrderProduct(productId, event) {
   if (cart[productId] !== undefined) {
     if (cart[productId] === 0) {
       cart[productId] = 1;
@@ -99,13 +138,57 @@ function quickOrderProduct(productId) {
     }
     renderOrderSection();
     updateCartCountBadge();
-    showToast(`Ditambahkan ke pesanan: ${PRODUCTS[productId].name}`);
     
-    // Smooth scroll to order section
-    const orderSection = document.getElementById('order-section');
-    if (orderSection) {
-      orderSection.scrollIntoView({ behavior: 'smooth' });
+    if (event) {
+      createCrunchParticles(event);
     }
+    
+    const emojiMap = {
+      'ubi-ungu': '🍠',
+      'ubi-cilembu': '🍯',
+      'kentang': '🥔',
+      'triple-pack': '🎉',
+      'energy-box': '📦'
+    };
+    const emoji = emojiMap[productId] || '😋';
+    showToast(`${emoji} Nyam! Ditambahkan: <strong>${PRODUCTS[productId].name}</strong>`);
+  }
+}
+
+// Interactive Mood Flavor Matcher
+function highlightVariant(variantId, moodText) {
+  // Update active state on mood buttons
+  const buttons = document.querySelectorAll('.mood-btn');
+  buttons.forEach(btn => btn.classList.remove('active'));
+  if (event && event.currentTarget) {
+    event.currentTarget.classList.add('active');
+  }
+
+  // Update Toast text
+  const feedbackText = document.getElementById('mood-feedback-text');
+  if (feedbackText && moodText) {
+    feedbackText.innerHTML = moodText;
+  }
+
+  // Target card animation
+  const cardId = variantId === 'triple-pack' ? 'card-triple-pack' : `card-${variantId}`;
+  const targetCard = document.getElementById(cardId);
+  
+  // Remove existing wobble from all cards
+  document.querySelectorAll('.variant-card, .bundle-banner').forEach(c => {
+    c.classList.remove('card-wobble-target');
+  });
+
+  if (targetCard) {
+    targetCard.classList.add('card-wobble-target');
+    targetCard.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    
+    // Spawn playful particles over target card
+    const rect = targetCard.getBoundingClientRect();
+    createCrunchParticles({
+      clientX: rect.left + rect.width / 2,
+      clientY: rect.top + rect.height / 3
+    });
   }
 }
 
@@ -358,6 +441,7 @@ function initFormListeners() {
           return false;
         }
       }
+      createCrunchParticles(e);
     });
   }
 }
