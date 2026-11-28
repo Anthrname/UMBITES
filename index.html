@@ -56,15 +56,26 @@
         <!-- Center Nav Links with Food Emojis -->
         <ul class="nav-links" id="nav-links">
           <li><a href="#about-section" class="nav-link"><span class="nav-emoji">🍠</span> Tentang</a></li>
-          <li><a href="#variants-section" class="nav-link"><span class="nav-emoji">😋</span> Varian Rasa</a></li>
-          <li><a href="#event-booth" class="nav-link"><span class="nav-emoji">🎪</span> Booth Event</a></li>
+          <li><a href="#variants-section" class="nav-link"><span class="nav-emoji">😋</span> Varian</a></li>
+          <li><a href="#box-builder" class="nav-link"><span class="nav-emoji">📦</span> Rakit Box</a></li>
+          <li><a href="#lucky-wheel" class="nav-link"><span class="nav-emoji">🎡</span> Minigame</a></li>
           <li><a href="#order-section" class="nav-link"><span class="nav-emoji">⚡</span> Pesan</a></li>
-          <li><a href="#gallery-section" class="nav-link"><span class="nav-emoji">📸</span> Galeri</a></li>
+          <li><a href="#reviews-section" class="nav-link"><span class="nav-emoji">⭐</span> Review</a></li>
           <li><a href="#faq-section" class="nav-link"><span class="nav-emoji">💡</span> FAQ</a></li>
         </ul>
 
         <!-- Right Actions -->
         <div class="nav-actions">
+          <button type="button" class="sound-toggle-btn sound-active" id="sound-toggle-btn" onclick="toggleSoundFX()" title="Efek Suara Interaktif">
+            <i class="fa-solid fa-volume-high"></i>
+            <span class="sound-label">Sound: ON</span>
+            <span class="sound-waves">
+              <span class="sound-wave"></span>
+              <span class="sound-wave"></span>
+              <span class="sound-wave"></span>
+            </span>
+          </button>
+
           <a href="https://instagram.com/umbite.bar" target="_blank" rel="noopener noreferrer" class="nav-icon-btn ig-btn" title="Kunjungi Instagram @umbite.bar">
             <i class="fa-brands fa-instagram"></i>
           </a>
@@ -108,6 +119,13 @@
       <span>🌾 SUPPORT PETANI LOKAL NUSANTARA</span> <span class="sep">✦</span>
     </div>
   </div>
+
+  <!-- Live Fresh Batch Alert Bar -->
+  <aside class="fresh-batch-bar" aria-label="Live Alert">
+    <span class="fresh-badge"><i class="fa-solid fa-fire"></i> FRESH BATCH HARI INI</span>
+    <span id="fresh-batch-text">🍠 Fresh Batch: 50 pcs Ubi Ungu Mete baru selesai dipanggang fresh!</span>
+    <span style="color: var(--color-secondary); font-size: 0.78rem; font-weight: 600;">• Siap Kirim & Tersedia di Booth Tenant 20 Festival Citylink</span>
+  </aside>
 
   <!-- Hero Section -->
   <section class="hero-section">
@@ -409,6 +427,206 @@
     </div>
   </section>
 
+  <!-- Interactive Custom Box Builder: Rakit Box UMBITE Impianmu -->
+  <section class="box-builder-section section-padding" id="box-builder">
+    <div class="container">
+      <div class="section-head">
+        <span class="section-tag">CUSTOMIZE YOUR PACK</span>
+        <h2 class="section-title">Rakit Custom Energy Box (Isi 6 Pcs)</h2>
+        <p class="section-desc">
+          Bebas racik varian sesukamu dalam satu box eksklusif! Mau dominan Ubi Ungu, Ubi Cilembu, atau Kentang? Klik tombol rasa di bawah untuk mengisi slot box-mu!
+        </p>
+      </div>
+
+      <div class="box-builder-card">
+        <div class="box-visual-frame">
+          <div class="box-visual-header">
+            <div class="box-header-title">
+              <i class="fa-solid fa-box-open fa-lg" style="color: var(--color-secondary);"></i>
+              <h4>UMBITE Energy Box (6 Slots)</h4>
+            </div>
+            <div class="box-status-pill">
+              <span id="box-count-label">0 / 6 Pcs Terpilih</span>
+            </div>
+          </div>
+
+          <!-- Progress Bar -->
+          <div class="box-progress-wrap">
+            <div class="box-progress-fill" id="box-progress-fill"></div>
+          </div>
+
+          <!-- 6 Slots Grid -->
+          <div class="box-slots-grid" id="box-slots-container">
+            <!-- Populated dynamically by main.js -->
+          </div>
+
+          <div style="text-align: right;">
+            <button type="button" class="btn btn-outline btn-sm" onclick="resetCustomBox()" style="color: #FFF; border-color: rgba(255,255,255,0.4); font-size: 0.78rem;">
+              <i class="fa-solid fa-rotate-left"></i> Reset Box
+            </button>
+          </div>
+        </div>
+
+        <!-- Flavor Selector Controls -->
+        <div class="box-controls-wrap">
+          <div class="box-controls-title">
+            <i class="fa-solid fa-hand-pointer"></i> Klik Varian untuk Menambahkan ke Slot Box:
+          </div>
+          <div class="box-flavor-buttons">
+            <button type="button" class="btn-add-flavor var-ungu-btn" onclick="addCustomBoxSlot('ubi-ungu', event)">
+              <span style="font-size: 1.4rem;">🍠</span>
+              <span>+ Ubi Ungu (Mete)</span>
+            </button>
+            <button type="button" class="btn-add-flavor var-cilembu-btn" onclick="addCustomBoxSlot('ubi-cilembu', event)">
+              <span style="font-size: 1.4rem;">🍯</span>
+              <span>+ Ubi Cilembu (Madu)</span>
+            </button>
+            <button type="button" class="btn-add-flavor var-kentang-btn" onclick="addCustomBoxSlot('kentang', event)">
+              <span style="font-size: 1.4rem;">🥔</span>
+              <span>+ Kentang (Savory)</span>
+            </button>
+          </div>
+
+          <!-- Box Complete Unlocked Card -->
+          <div class="box-complete-card" id="box-complete-card" style="display: none;">
+            <div class="box-complete-info">
+              <h5>🎉 Box Kamu Siap Dipesan!</h5>
+              <p>Paket 6 pcs custom pilihanmu mendapatkan harga bundling hemat <strong>Rp 38.000</strong> (Hemat Rp 7.000) + Free Bonus Stiker Pack!</p>
+            </div>
+            <button type="button" class="btn btn-primary btn-lg" onclick="orderCustomBoxWA()">
+              <i class="fa-brands fa-whatsapp"></i> Pesan Custom Box via WA
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Smart Activity & Energy Calculator -->
+  <section class="energy-calc-section section-padding" id="energy-calc">
+    <div class="container">
+      <div class="section-head">
+        <span class="section-tag purple">SMART SNACK CALCULATOR</span>
+        <h2 class="section-title">Kalkulator Energi & Rekomendasi Camilan</h2>
+        <p class="section-desc">
+          Berapa banyak carbo boost yang kamu perlukan untuk aktivitasmu? Sesuaikan jenis aktivitas dan durasimu di bawah untuk rekomendasi porsi UMBITE terbaik!
+        </p>
+      </div>
+
+      <div class="energy-calc-card">
+        <div style="font-weight: 700; color: var(--color-primary); font-size: 1.05rem; margin-bottom: 0.5rem;">
+          1. Pilih Jenis Aktivitas Kamu:
+        </div>
+        <div class="activity-options-grid">
+          <button type="button" class="activity-option-btn active" onclick="setCalcActivity('workout')">
+            <span class="activity-icon">🏃‍♂️</span>
+            <span class="activity-label">Workout / Olahraga</span>
+          </button>
+          <button type="button" class="activity-option-btn" onclick="setCalcActivity('work')">
+            <span class="activity-icon">💻</span>
+            <span class="activity-label">Kerja / Belajar</span>
+          </button>
+          <button type="button" class="activity-option-btn" onclick="setCalcActivity('travel')">
+            <span class="activity-icon">🚗</span>
+            <span class="activity-label">Traveling / Trip</span>
+          </button>
+          <button type="button" class="activity-option-btn" onclick="setCalcActivity('chill')">
+            <span class="activity-icon">☕</span>
+            <span class="activity-label">Santai / Ngopi</span>
+          </button>
+        </div>
+
+        <div class="calc-slider-wrap">
+          <div class="slider-label-row">
+            <span>2. Berapa Lama Durasinya?</span>
+            <span id="calc-hours-display" style="color: var(--color-secondary-hover); font-size: 1.1rem; font-weight: 800;">2 Jam</span>
+          </div>
+          <input type="range" min="1" max="6" step="0.5" value="2" class="calc-range-input" id="calc-hours-range">
+        </div>
+
+        <div class="calc-result-box">
+          <div>
+            <div style="font-size: 0.85rem; color: #DDD3F2; text-transform: uppercase; font-weight: 700; margin-bottom: 0.3rem;">Kebutuhan Energi Bersih</div>
+            <div class="result-num-big" id="calc-cals-result">700 kkal</div>
+            <div style="font-size: 0.95rem; color: #FFF; font-weight: 700; margin-top: 0.5rem;" id="calc-bars-result">2 Bar UMBITE (Ubi Cilembu + Kentang)</div>
+          </div>
+          <div>
+            <div style="font-size: 0.88rem; color: #E5DCF7; line-height: 1.5; margin-bottom: 1.2rem;" id="calc-rec-text">
+              Kombinasi energi karamel madu dan kalium kentang untuk ketahanan otot optimal tanpa kram.
+            </div>
+            <a href="#order-section" class="btn btn-secondary">
+              <i class="fa-solid fa-cart-plus"></i> Pesan Kombinasi Ini
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Comparison Matrix: Why UMBITE is Superior -->
+  <section class="comparison-section section-padding" id="comparison">
+    <div class="container">
+      <div class="section-head">
+        <span class="section-tag">THE HEALTHIER CHOICE</span>
+        <h2 class="section-title">Kenapa UMBITE Pilihan Camilan Terbaik?</h2>
+        <p class="section-desc">
+          Bandingkan kualitas camilan sehat kami dengan keripik biasa maupun snack bar impor pada umumnya.
+        </p>
+      </div>
+
+      <div class="comparison-table-wrap">
+        <table class="comparison-table">
+          <thead>
+            <tr>
+              <th>Keunggulan Nutrisi & Nilai</th>
+              <th class="col-highlight">✨ UMBITE Snack Bar</th>
+              <th>Keripik / Gorengan</th>
+              <th>Snack Bar Impor</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Bahan Baku Utama</strong></td>
+              <td class="col-highlight">100% Umbi Lokal Asli Nusantara</td>
+              <td>Tepung olahan / Minyak</td>
+              <td>Gandum & Rolled Oats Impor</td>
+            </tr>
+            <tr>
+              <td><strong>Karakter Energi</strong></td>
+              <td class="col-highlight">Karbohidrat Kompleks (Kenyang Tahan Lama)</td>
+              <td>Cepat kenyang, cepat lapar lagi</td>
+              <td>Tinggi gula / Sirup fruktosa</td>
+            </tr>
+            <tr>
+              <td><strong>Topping & Tekstur</strong></td>
+              <td class="col-highlight">Kacang Mete Utuh Panggang & Wijen</td>
+              <td>Bumbu sintetis & MSG</td>
+              <td>Cokelat compound olahan</td>
+            </tr>
+            <tr>
+              <td><strong>Bahan Pengawet</strong></td>
+              <td class="col-highlight"><span class="badge-yes"><i class="fa-solid fa-check"></i> Bebas Pengawet Kimia</span></td>
+              <td><span class="badge-no"><i class="fa-solid fa-xmark"></i> Banyak zat aditif</span></td>
+              <td><span class="badge-no"><i class="fa-solid fa-xmark"></i> Pengawet simpan tahunan</span></td>
+            </tr>
+            <tr>
+              <td><strong>Dampak Sosial</strong></td>
+              <td class="col-highlight"><span class="badge-yes"><i class="fa-solid fa-heart"></i> Mendukung Petani Lokal</span></td>
+              <td>Industri massal</td>
+              <td>Brand multinasional</td>
+            </tr>
+            <tr>
+              <td><strong>Harga Ramah Kantong</strong></td>
+              <td class="col-highlight">Mulai Rp 7.500 / pcs (Hemat!)</td>
+              <td>Murah tapi kurang sehat</td>
+              <td>Mahal (Rp 30.000+ / pcs)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
   <!-- Interactive Order Form / WhatsApp Checkout System -->
   <section class="order-section section-padding" id="order-section">
     <div class="container">
@@ -590,6 +808,60 @@
     </div>
   </section>
 
+  <!-- Interactive Lucky Bite Wheel Section: Spin & Win Perks -->
+  <section class="lucky-wheel-section section-padding" id="lucky-wheel">
+    <div class="container">
+      <div class="section-head">
+        <span class="section-tag">SPIN & WIN DISKON</span>
+        <h2 class="section-title">Lucky Bite Wheel: Putar & Dapatkan Hadiah!</h2>
+        <p class="section-desc" style="color: #DDD3F2;">
+          Putar roda keberuntungan UMBITE untuk memenangkan potongan harga, voucher tester gratis di booth Festival Citylink, hingga stiker pack eksklusif!
+        </p>
+      </div>
+
+      <div class="wheel-layout">
+        <div class="wheel-visual-side">
+          <div class="wheel-outer-ring">
+            <div class="wheel-pointer"></div>
+            <canvas id="wheel-canvas" class="wheel-canvas" width="320" height="320"></canvas>
+            <button type="button" class="wheel-center-btn" onclick="spinWheel(event)" title="Klik untuk Memutar Roda">
+              PUTAR<br>RODA!
+            </button>
+          </div>
+        </div>
+
+        <div class="wheel-info-side">
+          <div style="background: rgba(255, 255, 255, 0.08); border: 2px solid rgba(245, 166, 35, 0.4); border-radius: var(--radius-lg); padding: 2rem;">
+            <span class="section-tag" style="background: var(--color-secondary); color: var(--color-primary-dark); margin-bottom: 0.6rem;">DAFTAR HADIAH SPESIAL</span>
+            <h4 style="font-size: 1.6rem; color: #FFF; margin-bottom: 1rem;">Setiap Putaran Pasti Ada Hadiahnya!</h4>
+            <ul style="list-style: none; display: flex; flex-direction: column; gap: 0.6rem; margin-bottom: 1.5rem; font-size: 0.92rem; color: #E5DCF7;">
+              <li><i class="fa-solid fa-gift" style="color: var(--color-secondary);"></i> <strong>Diskon Rp 2.500</strong> untuk pemesanan hari ini</li>
+              <li><i class="fa-solid fa-ticket" style="color: var(--color-secondary);"></i> <strong>Free Tester</strong> langsung di booth Tenant No. 20 Festival Citylink</li>
+              <li><i class="fa-solid fa-tags" style="color: var(--color-secondary);"></i> <strong>Voucher Diskon 10%</strong> untuk paket bundling</li>
+              <li><i class="fa-solid fa-sparkles" style="color: var(--color-secondary);"></i> <strong>Stiker Pack & Bonus Bar Extra</strong></li>
+            </ul>
+
+            <!-- Prize Unlocked Display Box -->
+            <div class="wheel-prize-modal" id="wheel-prize-modal">
+              <div style="font-size: 0.85rem; color: #FFF; font-weight: 700; text-transform: uppercase;">🎉 Selamat, Kamu Mendapatkan:</div>
+              <h4 id="prize-label-display" style="font-size: 1.6rem; color: var(--color-secondary); margin: 0.3rem 0;">-</h4>
+              <div style="font-size: 0.82rem; color: #CCC;">Gunakan Kode Voucher ini saat checkout:</div>
+              <div class="prize-code-badge" id="prize-code-display">KODE</div>
+              <div style="display: flex; gap: 0.6rem; justify-content: center; flex-wrap: wrap;">
+                <button type="button" class="btn btn-secondary btn-sm" onclick="copyPrizeCode()">
+                  <i class="fa-solid fa-copy"></i> Salin Kode
+                </button>
+                <a href="#order-section" class="btn btn-wa btn-sm">
+                  <i class="fa-solid fa-cart-shopping"></i> Pakai di Pemesanan
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- Event Booth Highlight Section: Festival Citylink Bandung -->
   <section class="event-section section-padding" id="event-booth">
     <div class="container">
@@ -671,6 +943,15 @@
               <i class="fa-brands fa-whatsapp"></i> Chat Booth Admin
             </a>
           </div>
+
+          <!-- Booth Tester Pass Voucher -->
+          <div style="margin-top: 1.5rem; background: rgba(245, 166, 35, 0.15); border: 1.5px dashed var(--color-secondary); border-radius: var(--radius-md); padding: 1rem 1.2rem; display: flex; align-items: center; gap: 1rem;">
+            <i class="fa-solid fa-ticket-simple fa-2xl" style="color: var(--color-secondary);"></i>
+            <div>
+              <div style="font-weight: 800; font-size: 0.95rem; color: var(--color-secondary);">🎟️ VIP PASS: TESTER GRATIS DI BOOTH</div>
+              <div style="font-size: 0.8rem; color: #DDD;">Tunjukkan halaman website ini ke crew UMBITE di Tenant No. 20 (GF Atrium) untuk mencicipi tester semua rasa gratis!</div>
+            </div>
+          </div>
         </div>
       </div>
     </div>
@@ -729,6 +1010,84 @@
         <a href="https://instagram.com/umbite.bar" target="_blank" rel="noopener noreferrer" class="btn btn-ig btn-lg">
           <i class="fa-brands fa-instagram"></i> Ikuti Kami di Instagram @umbite.bar
         </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Real Customer Reviews & Bites Testimonials -->
+  <section class="reviews-section section-padding" id="reviews-section">
+    <div class="container">
+      <div class="section-head">
+        <span class="section-tag">CUSTOMER LOVE</span>
+        <h2 class="section-title">Kata Mereka yang Sudah Gigit UMBITE</h2>
+        <p class="section-desc">
+          Testimoni jujur dari para pecinta camilan sehat, mahasiswa, pekerja kantor, dan komunitas olahraga.
+        </p>
+      </div>
+
+      <div class="reviews-grid">
+        <!-- Review 1 -->
+        <article class="review-card">
+          <div class="review-stars">
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star"></i>
+          </div>
+          <p class="review-text">
+            "Snack bar terenak yang pernah aku coba! Ubi Cilembunya legit banget, bener-bener berasa manis karamel alami tanpa bikin enek. Pas banget buat bekal kuliah seharian!"
+          </p>
+          <div class="review-author">
+            <div class="author-avatar">DR</div>
+            <div class="author-info">
+              <h6>Dinda Rahmadani</h6>
+              <span class="author-tag">Mahasiswi ITB Bandung • Suka Ubi Cilembu</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Review 2 -->
+        <article class="review-card">
+          <div class="review-stars">
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star"></i>
+          </div>
+          <p class="review-text">
+            "Sebagai runner, ini camilan pre-workout paling praktis. Gak bikin begah di perut tapi tenaga bertahan stabil. Topping kacang metenya juga melimpah dan renyah!"
+          </p>
+          <div class="review-author">
+            <div class="author-avatar" style="background: var(--color-primary-soft); color: var(--color-primary);">FK</div>
+            <div class="author-info">
+              <h6>Fajar Kusuma</h6>
+              <span class="author-tag">Bandung Runners Club • Suka Ubi Ungu</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Review 3 -->
+        <article class="review-card">
+          <div class="review-stars">
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star"></i>
+          </div>
+          <p class="review-text">
+            "Kentangnya unik banget! Ada perpaduan gurih-manis sama biji wijen yang bikin nagih. Kemarin nyoba langsung di booth Festival Citylink Tenant 20 langsung borong satu box!"
+          </p>
+          <div class="review-author">
+            <div class="author-avatar" style="background: #FDFBF4; color: #8A6414;">MS</div>
+            <div class="author-info">
+              <h6>Mega Safitri</h6>
+              <span class="author-tag">Accountant • Suka Kentang & Trio Pack</span>
+            </div>
+          </div>
+        </article>
       </div>
     </div>
   </section>
